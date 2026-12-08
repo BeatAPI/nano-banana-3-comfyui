@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="Nano Banana 3 / Nano Banana 3.0 ComfyUI Custom Nodes by BeatAPI" width="100%" />
+</p>
+
 # Nano Banana 3 / Nano Banana 3.0 ComfyUI Custom Nodes — Zero-VRAM Cloud Inference (by BeatAPI)
 
 [![CI](https://github.com/BeatAPI/nano-banana-3-comfyui/actions/workflows/ci.yml/badge.svg)](https://github.com/BeatAPI/nano-banana-3-comfyui/actions/workflows/ci.yml)
@@ -18,11 +22,11 @@ Run **BeatAPI's Nano Banana 3 / Nano Banana 3.0 pipeline** (`nano-banana-2.1`) i
 
 ```mermaid
 flowchart LR
-  A["ComfyUI Canvas (Local IMAGE Tensors)"] --> B["BeatAPI Nano Banana 3 Custom Node"]
+  A["ComfyUI Canvas (Local IMAGE Tensors)"] --> B["BeatAPI Nano Banana 3 Custom Nodes"]
   B -->|"Optional local media"| C["POST /v1/files"]
   C -->|"Public HTTPS URL"| B
   B -->|"Idempotency-Key + model=nano-banana-2.1"| D["POST /v1/images/tasks"]
-  D -->|"task_id"| E["Poll GET /v1/tasks/{id}"]
+  D -->|"task_id"| E["Poll GET /v1/tasks/{id} or Webhook"]
   E -->|"succeeded"| F["PNG / JPEG Image URL + Usage Receipt"]
   E -->|"failed / moderated"| G["100% Automatic Refund"]
 ```
@@ -30,6 +34,7 @@ flowchart LR
 ## Included Node & Parameters (`BeatAPINanoBanana3ImageNode`)
 
 Category: **`BeatAPI/Nano Banana 3`**
+
 
 | Input / Output | Direction | Type | Description |
 | --- | --- | --- | --- |
@@ -67,6 +72,22 @@ Drag and drop any JSON file from [`workflows/`](workflows/) directly onto your C
 
 - [`workflows/text-to-image.json`](workflows/text-to-image.json) — Text-to-image node wired directly into ComfyUI `SaveImage`.
 - [`workflows/image-edit.json`](workflows/image-edit.json) — `LoadImage` → BeatAPI reference image editing → `SaveImage` in 2K/4K.
+
+## Production Prompt & Workflow Cookbook (Nano Banana 2.1 & Pro)
+
+Live `nano-banana-2.1` delivers **$0.016/image at 1K** and supports up to **14 simultaneous reference images**, making it ideal for e-commerce pipelines and multi-asset brand systems:
+
+### Recipe 1: 14-Reference E-Commerce Catalog Consistency
+- Pass product angles + texture swatches + moodboard shots in `images: [url1, url2, ...]`:
+  > *"Place the brushed aluminum espresso grinder from the first three reference images onto the warm oak kitchen counter from image 4, keeping the engraved logo crisp and adding soft 45-degree morning window shadows."*
+- Recommended tier: `model: "nano-banana-2.1"`, `resolution: "2K"`, `output_format: "png"` (**$0.018/image**).
+
+### Recipe 2: Typography-Heavy 4K Key Visuals (`nano-banana-pro`)
+- When rendering posters, packaging labels, or UI mockups with exact headlines, switch to `model: "nano-banana-pro"`, `resolution: "4K"` (**$0.044/image**):
+  > *"Swiss modernist exhibition poster on textured off-white cotton paper. Bold Helvetica headline reading 'AUTUMN ACOUSTICS 2026', cobalt geometric wave motif below, crisp micro-printed dates in lower left."*
+
+### Recipe 3: High-Throughput 1K Exploration → 4K Production
+- Generate 10 layout candidates at `1K` (**$0.16 total**), pick the strongest composition, and re-render or edit at `4K` (**$0.035**).
 
 ## Why Use BeatAPI for Nano Banana 3?
 
@@ -114,13 +135,13 @@ Drag and drop any JSON file from [`workflows/`](workflows/) directly onto your C
 ## Frequently Asked Questions (FAQ)
 
 ### 1. Is Nano Banana 3 / Nano Banana 3.0 officially released yet?
-No. Google (Nano Banana / Gemini Image family) has not launched a confirmed public `nano-banana-3` API endpoint yet. Rather than shipping fake placeholders, this ComfyUI custom node runs today against BeatAPI’s live **`nano-banana-2.1`** production route and lets you switch on Day 0 via `BEATAPI_MODEL`.
+No. Google (Nano Banana / Gemini Image family) has not launched a confirmed public `nano-banana-3` API endpoint yet. Rather than shipping fake placeholders, this ComfyUI custom node pack runs today against BeatAPI’s live **`nano-banana-2.1`** production route and lets you switch on Day 0 via `BEATAPI_MODEL`.
 
 ### 2. How much does it cost to run Nano Banana 3 via BeatAPI?
 Live Nano Banana 2.1 on BeatAPI: 1K $0.016/img · 2K $0.018/img · 4K $0.035/img; Pro: 1K/2K $0.039 · 4K $0.044. There is no monthly seat subscription—you only pay for succeeded output images.
 
 ### 3. How do I switch models when a new Nano Banana 3 model ID launches?
-Set `BEATAPI_MODEL=<new-model-id>` (or pass the `model` parameter directly in your ComfyUI custom node). Because BeatAPI normalizes `POST /v1/images/tasks` and `GET /v1/tasks/{task_id}`, your integration keeps working without rewriting request or polling logic.
+Set `BEATAPI_MODEL=<new-model-id>` (or pass the `model` parameter directly in your ComfyUI custom node pack). Because BeatAPI normalizes `POST /v1/images/tasks` and `GET /v1/tasks/{task_id}`, your integration keeps working without rewriting request or polling logic.
 
 ### 4. Does this support multi-image editing and 4K output?
 Yes. Live `nano-banana-2.1` supports text-to-image and multi-image editing with up to **14 reference images** at **1K, 2K, and 4K** in PNG or JPEG format.

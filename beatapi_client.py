@@ -12,7 +12,7 @@ import uuid
 from typing import Any, Dict
 
 DEFAULT_BASE_URL = "https://api.beatapi.io"
-DEFAULT_MODEL = "nano-banana-2.1"
+DEFAULT_MODEL = "nano-banana-3"
 MODEL_ENDPOINT = "/v1/images/tasks"
 
 

@@ -13,9 +13,9 @@ from .beatapi_client import (
     upload_png_bytes,
 )
 
-MODELS = ["Use BEATAPI_MODEL", "nano-banana-2.1","nano-banana-pro","nano-banana-2","nano-banana-2-lite"]
-RESOLUTIONS = ["1K","2K","4K"]
-ASPECT_RATIOS = ["1:1","2:3","3:2","3:4","4:3","4:5","5:4","9:16","16:9","21:9","auto"]
+MODELS = ["nano-banana-3","nano-banana-2.1","nano-banana-pro","nano-banana-2"]
+RESOLUTIONS = ["512","1K","2K","4K","8K"]
+ASPECT_RATIOS = ["1:1","2:3","3:2","3:4","4:3","4:5","5:4","9:16","16:9","21:9","1:4","4:1","1:8","8:1","auto"]
 
 
 def _url_to_comfy_image(url: str) -> Any:
@@ -49,11 +49,13 @@ class BeatAPINanoBanana3ImageNode:
                 "model": (MODELS, {"default": MODELS[0]}),
                 "resolution": (RESOLUTIONS, {"default": "1K"}),
                 "aspect_ratio": (ASPECT_RATIOS, {"default": "1:1"}),
-                "output_format": (["png", "jpeg"], {"default": "png"}),
+                "output_format": (["png", "jpeg", "svg"], {"default": "png"}),
             },
             "optional": {
                 "api_key": ("STRING", {"default": "", "multiline": False}),
                 "custom_model_override": ("STRING", {"default": ""}),
+                "background": (["AUTO", "TRANSPARENT", "OPAQUE"], {"default": "AUTO"}),
+                "task": (["none", "UPSCALE", "SVG_LAYERING"], {"default": "none"}),
                 "reference_image_1": ("IMAGE",),
                 "reference_image_2": ("IMAGE",),
                 "poll_timeout": ("INT", {"default": 180, "min": 20, "max": 600}),
@@ -69,6 +71,8 @@ class BeatAPINanoBanana3ImageNode:
         output_format: str,
         api_key: str = "",
         custom_model_override: str = "",
+        background: str = "AUTO",
+        task: str = "none",
         reference_image_1: Any = None,
         reference_image_2: Any = None,
         poll_timeout: int = 180,
@@ -80,6 +84,10 @@ class BeatAPINanoBanana3ImageNode:
             "aspect_ratio": aspect_ratio,
             "output_format": output_format,
         }
+        if background and background != "AUTO":
+            payload["background"] = background
+        if task and task != "none":
+            payload["task"] = task
         ref_urls = []
         for img in (reference_image_1, reference_image_2):
             if img is not None:
@@ -97,5 +105,5 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "BeatAPINanoBanana3ImageNode": "BeatAPI Nano Banana 3 Image (nano-banana-2.1)",
+    "BeatAPINanoBanana3ImageNode": "BeatAPI Nano Banana 3 Image (nano-banana-3)",
 }

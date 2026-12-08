@@ -40,7 +40,7 @@
       },
       "widgets_values": [
         "Editorial studio macro photo of matte ceramic teaware on warm travertine stone, natural window daylight.",
-        "nano-banana-2.1",
+        "nano-banana-3",
         "1K",
         "1:1",
         "png"
@@ -86,7 +86,7 @@
   "config": {},
   "extra": {
     "beatapi_workflow": "text-to-image",
-    "model": "nano-banana-2.1"
+    "model": "nano-banana-3"
   },
   "version": 0.4
 }

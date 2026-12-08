@@ -1,13 +1,13 @@
 [project]
 name = "nano-banana-3-comfyui"
-description = "Nano Banana 3 watchlist integration running today on BeatAPI live Nano Banana 2.1 & Pro (1K–4K generation and 14-image editing from $0.016/img)."
+description = "Nano Banana 3.0 API coming soon on BeatAPI (8K, transparent PNG, layered SVG, masked edits in SDK 3.8.0); runs today on live Nano Banana 2.1 & Pro from $0.016/img."
 version = "1.1.0"
 license = { file = "LICENSE" }
 dependencies = ["Pillow>=10.0.0"]
 
 [project.urls]
 Repository = "https://github.com/BeatAPI/nano-banana-3-comfyui"
-Homepage = "https://beatapi.io/nano-banana-2-1-api"
+Homepage = "https://beatapi.io/nano-banana-3-api"
 
 [tool.comfy]
 PublisherId = "beatapi"

@@ -1,20 +1,21 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Nano Banana 3 / Nano Banana 3.0 ComfyUI Custom Nodes by BeatAPI" width="100%" />
+  <img src="assets/banner.svg" alt="Nano Banana 3.0 / Nano Banana 3 ComfyUI Custom Nodes by BeatAPI" width="100%" />
 </p>
 
-# Nano Banana 3 / Nano Banana 3.0 ComfyUI Custom Nodes — Zero-VRAM Cloud Inference (by BeatAPI)
+# Nano Banana 3.0 / Nano Banana 3 ComfyUI Custom Nodes — Zero-VRAM Cloud Inference (by BeatAPI)
 
 [![CI](https://github.com/BeatAPI/nano-banana-3-comfyui/actions/workflows/ci.yml/badge.svg)](https://github.com/BeatAPI/nano-banana-3-comfyui/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/BeatAPI/nano-banana-3-comfyui?style=flat-square&color=1258ff)](https://github.com/BeatAPI/nano-banana-3-comfyui/releases)
-[![Powered by BeatAPI](https://img.shields.io/badge/Powered%20by-BeatAPI-1258ff?style=flat-square)](https://beatapi.io/nano-banana-2-1-api)
+[![Powered by BeatAPI](https://img.shields.io/badge/Powered%20by-BeatAPI-1258ff?style=flat-square)](https://beatapi.io/nano-banana-3-api)
 [![ComfyUI Custom Nodes](https://img.shields.io/badge/ComfyUI-Custom%20Nodes-10b981?style=flat-square)](https://github.com/BeatAPI/nano-banana-3-comfyui)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
-> **Watchlist Notice:** Nano Banana 3 is an unconfirmed upcoming release with no live gateway model ID yet. This repository ships production-ready BeatAPI integrations targeting live **Nano Banana 2.1** (`nano-banana-2.1`) and **Nano Banana Pro** (`nano-banana-pro`) on `POST /v1/images/tasks`, with a single `BEATAPI_MODEL` override ready for Day-0 migration.
+> **Watchlist Notice:** **[Nano Banana 3.0](https://beatapi.io/nano-banana-3-api)** (tracked pre-release as `Gempix 3 Pro` / `GEMPIX 3` / `Neon Banana`) is **coming soon to BeatAPI**. Official `@google/genai` 3.8.0 & `google-genai` 3.8.0 SDKs (Dec 7, 2026 PT) already expose its five new image parameter groups — **512–8K & custom `<width>x<height>`**, **native `TRANSPARENT` PNG**, **layered editable `SVG_LAYERING`**, **content-preserving `UPSCALE`**, and **`BASE_IMAGE` + `MASK` masked edits** (read the full breakdown in **[What Is Nano Banana 3.0?](https://beatapi.io/blog/what-is-nano-banana-3)**). Until Google publishes the final retail model ID and launch pricing, this repository runs production-ready BeatAPI calls today on live **Nano Banana 2.1** (`nano-banana-2.1`) and **Nano Banana Pro** (`nano-banana-pro`) on `POST /v1/images/tasks`, with a single `BEATAPI_MODEL` override ready for Day-0 switching.
 
-Run **BeatAPI's Nano Banana 3 / Nano Banana 3.0 pipeline** (`nano-banana-2.1`) inside ComfyUI with **zero local GPU VRAM** and **zero third-party HTTP dependencies** (built on Python's stdlib `urllib.request`). Local ComfyUI `IMAGE` tensors are encoded to PNG and uploaded automatically via BeatAPI `POST /v1/files`.
+Run **BeatAPI's Nano Banana 3.0 / Nano Banana 3 pipeline** (`nano-banana-2.1`) inside ComfyUI with **zero local GPU VRAM** and **zero third-party HTTP dependencies** (built on Python's stdlib `urllib.request`). Local ComfyUI `IMAGE` tensors are encoded to PNG and uploaded automatically via BeatAPI `POST /v1/files`.
 
-- **Live Model Page & Playground:** [beatapi.io/nano-banana-2-1-api](https://beatapi.io/nano-banana-2-1-api)
+- **Live Model Page & Playground:** [beatapi.io/nano-banana-3-api](https://beatapi.io/nano-banana-3-api)
+- **Release Timeline & SDK 3.8.0 Guide:** [What Is Nano Banana 3.0? Release Timeline, SDK 3.8.0 & Real Use Cases](https://beatapi.io/blog/what-is-nano-banana-3)
 - **All BeatAPI Models:** [beatapi.io/models](https://beatapi.io/models)
 - **Get a BeatAPI API Key:** [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys)
 
@@ -73,9 +74,21 @@ Drag and drop any JSON file from [`workflows/`](workflows/) directly onto your C
 - [`workflows/text-to-image.json`](workflows/text-to-image.json) — Text-to-image node wired directly into ComfyUI `SaveImage`.
 - [`workflows/image-edit.json`](workflows/image-edit.json) — `LoadImage` → BeatAPI reference image editing → `SaveImage` in 2K/4K.
 
-## Production Prompt & Workflow Cookbook (Nano Banana 2.1 & Pro)
+## What's Coming in Nano Banana 3.0 (Verified in `google-genai` 3.8.0)
 
-Live `nano-banana-2.1` delivers **$0.016/image at 1K** and supports up to **14 simultaneous reference images**, making it ideal for e-commerce pipelines and multi-asset brand systems:
+Both official Google SDKs (`@google/genai` 3.8.0 on npm and `google-genai` 3.8.0 on PyPI, published Dec 7, 2026 PT) expose five new image-API parameter groups ahead of Nano Banana 3.0's public launch — see BeatAPI's full technical breakdown in **[What Is Nano Banana 3.0?](https://beatapi.io/blog/what-is-nano-banana-3)** and track availability on **[beatapi.io/nano-banana-3-api](https://beatapi.io/nano-banana-3-api)**:
+
+| SDK 3.8.0 Capability | What It Solves | BeatAPI Status |
+| --- | --- | --- |
+| **512–8K & Custom `<width>x<height>`** | Direct 8K print assets and exact web slots (e.g. `1200x630`) without post-cropping | Coming soon on [`/nano-banana-3-api`](https://beatapi.io/nano-banana-3-api) (8K live today on [Kling Image 4.0](https://beatapi.io/kling-4-0-image-api)) |
+| **Native `TRANSPARENT` PNG** | Alpha-channel cutouts in one call with no second background-removal API | Coming soon (transparent PNG live today on [GPT Image 2.6](https://beatapi.io/gpt-image-2-6-api)) |
+| **Layered Editable `SVG_LAYERING`** | Export separate vector layers directly into Figma or Illustrator | Coming soon on [`/nano-banana-3-api`](https://beatapi.io/nano-banana-3-api) |
+| **Content-Preserving `UPSCALE`** | Screen 20 low-cost 512/1K concepts, then faithfully upscale winners to 4K/8K | Coming soon on [`/nano-banana-3-api`](https://beatapi.io/nano-banana-3-api) |
+| **Pixel-Locked `BASE_IMAGE` + `MASK`** | Redraw only white-masked pixels without drifting faces, labels, or lighting | Coming soon on [`/nano-banana-3-api`](https://beatapi.io/nano-banana-3-api) |
+
+## Production Prompt & Workflow Cookbook (Live Nano Banana 2.1 & Pro Today)
+
+While Nano Banana 3.0 launches, live `nano-banana-2.1` delivers **$0.016/image at 1K** and supports up to **14 simultaneous reference images**, making it ideal for e-commerce pipelines and multi-asset brand systems:
 
 ### Recipe 1: 14-Reference E-Commerce Catalog Consistency
 - Pass product angles + texture swatches + moodboard shots in `images: [url1, url2, ...]`:
@@ -93,8 +106,8 @@ Live `nano-banana-2.1` delivers **$0.016/image at 1K** and supports up to **14 s
 
 | Capability | BeatAPI (`nano-banana-2.1`) | Typical Third-Party Wrappers |
 | --- | --- | --- |
-| **Verified Pay-As-You-Go Rates** | 1K (nano-banana-2.1): **$0.016**/img · 2K (nano-banana-2.1): **$0.018**/img · 4K (nano-banana-2.1): **$0.035**/img | Often marked up or bundled into expiring credits |
-| **Pricing Benchmark** | Flat per-image billing from $0.016/img (1K) to $0.035/img (4K) with no seat minimums | Opaque credit multipliers |
+| **Verified Pay-As-You-Go Rates** | 1K (nano-banana-2.1, live): **$0.016**/img · 2K (nano-banana-2.1, live): **$0.018**/img · 4K (nano-banana-2.1, live): **$0.035**/img | Often marked up or bundled into expiring credits |
+| **Pricing Benchmark** | Nano Banana 3.0 coming soon; live Nano Banana 2.1 starts at $0.016/img (1K) to $0.035/img (4K) with zero seat fees | Opaque credit multipliers |
 | **Failed / Moderated Jobs** | **100% automatic refund** to balance | Frequently non-refundable |
 | **Idempotency & Retries** | Native `Idempotency-Key` header prevents duplicate charges | Rare or manual |
 | **Unified Multi-Model Gateway** | One Bearer key unlocks image, video, audio, and LLM routes on `api.beatapi.io` | Separate keys & schemas per vendor |
@@ -104,10 +117,10 @@ Live `nano-banana-2.1` delivers **$0.016/image at 1K** and supports up to **14 s
 
 | Tier | BeatAPI Rate | Notes |
 | --- | --- | --- |
-| `1K (nano-banana-2.1)` | **$0.016** / image | $0.016 per image |
-| `2K (nano-banana-2.1)` | **$0.018** / image | $0.018 per image |
-| `4K (nano-banana-2.1)` | **$0.035** / image | $0.035 per image |
-| `4K (nano-banana-pro)` | **$0.044** / image | $0.044 per image (Pro tier) |
+| `1K (nano-banana-2.1, live)` | **$0.016** / image | $0.016 per image (up to 14 free refs) |
+| `2K (nano-banana-2.1, live)` | **$0.018** / image | $0.018 per image (up to 14 free refs) |
+| `4K (nano-banana-2.1, live)` | **$0.035** / image | $0.035 per image (up to 14 free refs) |
+| `4K (nano-banana-pro, live)` | **$0.044** / image | $0.044 per image (Pro tier) |
 
 ## Live Gateway Contract & Practical Notes
 
@@ -116,10 +129,10 @@ Live `nano-banana-2.1` delivers **$0.016/image at 1K** and supports up to **14 s
 - **Task Status Endpoint:** `GET /v1/tasks/{task_id}`
 - **Media Upload Endpoint:** `POST /v1/files` (raw binary body + exact `Content-Type` + explicit `Content-Length`)
 - **Default Live Model:** `nano-banana-2.1` (selectable live models: `nano-banana-2.1`, `nano-banana-pro`, `nano-banana-2`, `nano-banana-2-lite`)
-- Generates 1K, 2K, and native 4K PNG/JPEG outputs across 11 aspect ratios including `auto` and `21:9`.
-- Supports multi-image editing and subject consistency with up to **14 reference images** (`images` array).
+- Upcoming **Nano Banana 3.0** capabilities verified in `@google/genai` 3.8.0 & `google-genai` 3.8.0: `512`–`8K` & custom `<width>x<height>`, `TRANSPARENT` PNG background, `SVG_LAYERING`, batch `UPSCALE`, and `BASE_IMAGE` + `MASK` masked edits ([read full breakdown](https://beatapi.io/blog/what-is-nano-banana-3)).
+- Live today on `nano-banana-2.1` & `nano-banana-pro`: 1K/2K/4K PNG/JPEG across 11 aspect ratios with up to **14 reference images** (`images` array).
+- Need native transparent PNGs or 8K today before Nano Banana 3.0 launches? Call live [GPT Image 2.6](https://beatapi.io/gpt-image-2-6-api) (transparent PNG/GIF) or [Kling Image 4.0](https://beatapi.io/kling-4-0-image-api) (8K) with the exact same BeatAPI key.
 - Upload local reference files through `POST /v1/files` (raw binary + `Content-Length`) before calling `POST /v1/images/tasks`.
-- Switch `BEATAPI_MODEL=nano-banana-pro` for maximum typography and complex layout fidelity.
 
 ## Troubleshooting & HTTP Status Codes
 
@@ -134,11 +147,11 @@ Live `nano-banana-2.1` delivers **$0.016/image at 1K** and supports up to **14 s
 
 ## Frequently Asked Questions (FAQ)
 
-### 1. Is Nano Banana 3 / Nano Banana 3.0 officially released yet?
+### 1. Is Nano Banana 3.0 / Nano Banana 3 officially released yet?
 No. Google (Nano Banana / Gemini Image family) has not launched a confirmed public `nano-banana-3` API endpoint yet. Rather than shipping fake placeholders, this ComfyUI custom node pack runs today against BeatAPI’s live **`nano-banana-2.1`** production route and lets you switch on Day 0 via `BEATAPI_MODEL`.
 
 ### 2. How much does it cost to run Nano Banana 3 via BeatAPI?
-Live Nano Banana 2.1 on BeatAPI: 1K $0.016/img · 2K $0.018/img · 4K $0.035/img; Pro: 1K/2K $0.039 · 4K $0.044. There is no monthly seat subscription—you only pay for succeeded output images.
+Nano Banana 3.0 pricing publishes at launch on beatapi.io/nano-banana-3-api. Live today on BeatAPI — Nano Banana 2.1: 1K $0.016 · 2K $0.018 · 4K $0.035/img; Pro: 1K/2K $0.039 · 4K $0.044/img. There is no monthly seat subscription—you only pay for succeeded output images.
 
 ### 3. How do I switch models when a new Nano Banana 3 model ID launches?
 Set `BEATAPI_MODEL=<new-model-id>` (or pass the `model` parameter directly in your ComfyUI custom node pack). Because BeatAPI normalizes `POST /v1/images/tasks` and `GET /v1/tasks/{task_id}`, your integration keeps working without rewriting request or polling logic.
@@ -162,10 +175,12 @@ Verifies node registration (`NODE_CLASS_MAPPINGS`), input schema integrity, URL 
 
 ## Related BeatAPI Projects
 
-- **Live BeatAPI Model Page & Playground:** [beatapi.io/nano-banana-2-1-api](https://beatapi.io/nano-banana-2-1-api)
-- **Nano Banana Pro API:** [beatapi.io/nano-banana-pro-api](https://beatapi.io/nano-banana-pro-api)
-- **BeatAPI Model Directory:** [beatapi.io/models](https://beatapi.io/models)
+- **Live BeatAPI Model Page & Playground:** [beatapi.io/nano-banana-3-api](https://beatapi.io/nano-banana-3-api)
+- **What Is Nano Banana 3.0? (SDK 3.8.0 & Timeline Guide):** [beatapi.io/blog/what-is-nano-banana-3](https://beatapi.io/blog/what-is-nano-banana-3)
+- **Live Nano Banana 2.1 API ($0.016/img):** [beatapi.io/nano-banana-2-1-api](https://beatapi.io/nano-banana-2-1-api)
+- **Live Nano Banana Pro API ($0.039/img):** [beatapi.io/nano-banana-pro-api](https://beatapi.io/nano-banana-pro-api)
 - **BeatAPI/awesome-nano-banana-3-prompts:** [github.com/BeatAPI/awesome-nano-banana-3-prompts](https://github.com/BeatAPI/awesome-nano-banana-3-prompts)
+- **All BeatAPI Models:** [beatapi.io/models](https://beatapi.io/models)
 - **MCP Server (Claude / Cursor / Glama):** [BeatAPI/nano-banana-3-mcp](https://github.com/BeatAPI/nano-banana-3-mcp)
 - **n8n Community Node:** [BeatAPI/n8n-nodes-nano-banana-3](https://github.com/BeatAPI/n8n-nodes-nano-banana-3)
 - **Python / Node.js / cURL Starter Kit:** [BeatAPI/nano-banana-3-api](https://github.com/BeatAPI/nano-banana-3-api)

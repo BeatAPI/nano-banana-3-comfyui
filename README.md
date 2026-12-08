@@ -10,6 +10,8 @@
 [![ComfyUI Custom Nodes](https://img.shields.io/badge/ComfyUI-Custom%20Nodes-10b981?style=flat-square)](https://github.com/BeatAPI/nano-banana-3-comfyui)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
+[Prompt examples on GitHub](https://github.com/BeatAPI/awesome-nano-banana-3-prompts) · [Upcoming BeatAPI prompt gallery](https://beatapi.io/nano-banana-3-prompts?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-comfyui)
+
 > **Watchlist Notice:** **[Nano Banana 3.0](https://beatapi.io/nano-banana-3-api)** (tracked pre-release as `Gempix 3 Pro` / `GEMPIX 3` / `Neon Banana`) is **coming soon to BeatAPI**. Official `@google/genai` 3.8.0 & `google-genai` 3.8.0 SDKs (Dec 7, 2026 PT) already expose its five new image parameter groups — **512–8K & custom `<width>x<height>`**, **native `TRANSPARENT` PNG**, **layered editable `SVG_LAYERING`**, **content-preserving `UPSCALE`**, and **`BASE_IMAGE` + `MASK` masked edits** (read the full breakdown in **[What Is Nano Banana 3.0?](https://beatapi.io/blog/what-is-nano-banana-3)**). Until Google publishes the final retail model ID and launch pricing, this repository runs production-ready BeatAPI calls today on live **Nano Banana 2.1** (`nano-banana-2.1`) and **Nano Banana Pro** (`nano-banana-pro`) on `POST /v1/images/tasks`, with a single `BEATAPI_MODEL` override ready for Day-0 switching.
 
 Run **BeatAPI's Nano Banana 3.0 / Nano Banana 3 pipeline** (`nano-banana-2.1`) inside ComfyUI with **zero local GPU VRAM** and **zero third-party HTTP dependencies** (built on Python's stdlib `urllib.request`). Local ComfyUI `IMAGE` tensors are encoded to PNG and uploaded automatically via BeatAPI `POST /v1/files`.
@@ -17,7 +19,7 @@ Run **BeatAPI's Nano Banana 3.0 / Nano Banana 3 pipeline** (`nano-banana-2.1`) i
 - **Live Model Page & Playground:** [beatapi.io/nano-banana-3-api](https://beatapi.io/nano-banana-3-api)
 - **Release Timeline & SDK 3.8.0 Guide:** [What Is Nano Banana 3.0? Release Timeline, SDK 3.8.0 & Real Use Cases](https://beatapi.io/blog/what-is-nano-banana-3)
 - **All BeatAPI Models:** [beatapi.io/models](https://beatapi.io/models)
-- **Get a BeatAPI API Key:** [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys)
+- **Get a BeatAPI API Key:** [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/apikeys)
 
 ## Architecture
 
@@ -63,7 +65,7 @@ Restart ComfyUI and search for **`BeatAPI Nano Banana 3`** in the node menu.
 
 ### Option 2: API Key Configuration
 
-Create a BeatAPI Bearer key at [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys), then either:
+Create a BeatAPI Bearer key at [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/apikeys), then either:
 1. Export `BEATAPI_API_KEY="sk-your-beatapi-key"` before launching ComfyUI (recommended so keys are never stored inside saved workflow JSONs), **or**
 2. Paste the key directly into the node's optional `api_key` widget for quick testing.
 
@@ -138,7 +140,7 @@ While Nano Banana 3.0 launches, live `nano-banana-2.1` delivers **$0.016/image a
 
 | HTTP Status | Meaning | How to Fix |
 | --- | --- | --- |
-| `401 Unauthorized` | Missing or invalid `BEATAPI_API_KEY` | Generate or rotate your Bearer key at [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys). |
+| `401 Unauthorized` | Missing or invalid `BEATAPI_API_KEY` | Generate or rotate your Bearer key at [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/apikeys). |
 | `402 Payment Required` | Insufficient USD balance for selected tier | Top up your BeatAPI balance; failed jobs are refunded automatically. |
 | `413 / 415` | Upload file exceeds size limit or unsupported MIME | Keep images/audio ≤ 50 MB and videos ≤ 100 MB; send raw bytes with exact `Content-Type` & `Content-Length`. |
 | `422 Unprocessable Entity` | Parameter outside live model contract | Verify resolution, aspect ratio, duration, and reference counts against the live model spec. |

@@ -6,7 +6,6 @@ import urllib.request
 from typing import Any, Dict, Tuple
 
 from .beatapi_client import (
-    DEFAULT_MODEL,
     extract_media_url,
     resolve_model,
     submit_and_poll,
@@ -14,7 +13,7 @@ from .beatapi_client import (
     upload_png_bytes,
 )
 
-MODELS = ["nano-banana-2.1","nano-banana-pro","nano-banana-2","nano-banana-2-lite"]
+MODELS = ["Use BEATAPI_MODEL", "nano-banana-2.1","nano-banana-pro","nano-banana-2","nano-banana-2-lite"]
 RESOLUTIONS = ["1K","2K","4K"]
 ASPECT_RATIOS = ["1:1","2:3","3:2","3:4","4:3","4:5","5:4","9:16","16:9","21:9","auto"]
 
@@ -47,7 +46,7 @@ class BeatAPINanoBanana3ImageNode:
         return {
             "required": {
                 "prompt": ("STRING", {"multiline": True, "default": ""}),
-                "model": (MODELS, {"default": DEFAULT_MODEL}),
+                "model": (MODELS, {"default": MODELS[0]}),
                 "resolution": (RESOLUTIONS, {"default": "1K"}),
                 "aspect_ratio": (ASPECT_RATIOS, {"default": "1:1"}),
                 "output_format": (["png", "jpeg"], {"default": "png"}),
@@ -75,7 +74,7 @@ class BeatAPINanoBanana3ImageNode:
         poll_timeout: int = 180,
     ) -> Tuple[Any, str, str]:
         payload: Dict[str, Any] = {
-            "model": resolve_model(custom_model_override or model),
+            "model": resolve_model(custom_model_override or ("" if model == MODELS[0] else model)),
             "prompt": prompt,
             "resolution": resolution,
             "aspect_ratio": aspect_ratio,

@@ -7,6 +7,7 @@ import os
 import time
 import urllib.error
 import urllib.request
+from urllib.parse import quote
 import uuid
 from typing import Any, Dict
 
@@ -24,7 +25,7 @@ def resolve_api_key(explicit: str = "") -> str:
     if not key:
         raise BeatAPIError(
             "Missing BeatAPI API key. Pass api_key in the node or set BEATAPI_API_KEY "
-            "(create one at https://beatapi.io/dashboard/api-keys)."
+            "(create one at https://beatapi.io/dashboard/apikeys)."
         )
     return key
 
@@ -104,11 +105,11 @@ def submit_and_poll(
     while task.get("status") not in ("succeeded", "failed", "canceled"):
         if time.time() >= deadline:
             raise BeatAPIError(f"Task {task_id} timed out after {poll_timeout}s (status={task.get('status')}).")
-        wait_s = max(4, min(15, int(task.get("poll_after_seconds") or 6)))
+        wait_s = max(4, float(task.get("poll_after_seconds") or 6))
         time.sleep(wait_s)
         poll_body = _http_json(
             "GET",
-            f"{root}/v1/tasks/{task_id}",
+            f"{root}/v1/tasks/{quote(task_id, safe='')}",
             headers={"Authorization": f"Bearer {key}", "User-Agent": "beatapi-comfyui/1.0.0"},
             timeout=30,
         )

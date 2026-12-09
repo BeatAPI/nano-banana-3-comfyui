@@ -12,7 +12,7 @@ import uuid
 from typing import Any, Dict
 
 DEFAULT_BASE_URL = "https://api.beatapi.io"
-DEFAULT_MODEL = "nano-banana-3"
+DEFAULT_MODEL = "nano-banana-3-beta"
 MODEL_ENDPOINT = "/v1/images/tasks"
 
 
@@ -65,7 +65,7 @@ def upload_png_bytes(png_bytes: bytes, api_key: str, base_url: str = "") -> str:
             "Authorization": f"Bearer {resolve_api_key(api_key)}",
             "Content-Type": "image/png",
             "Content-Length": str(len(png_bytes)),
-            "User-Agent": "beatapi-comfyui/1.0.0",
+            "User-Agent": "beatapi-comfyui/2.1.0",
         },
         body=png_bytes,
         timeout=60,

@@ -1,7 +1,7 @@
 [project]
 name = "nano-banana-3-comfyui"
-description = "Official BeatAPI integration for Google Nano Banana 3 (launched Dec 8, 2026): 512–8K images, native transparent PNG, layered editable SVG, masked edits & HEX/font control."
-version = "2.0.0"
+description = "Live BeatAPI integration for Nano Banana 3 Beta (`nano-banana-3-beta`): 1K–8K from $0.025/img (up to 85% off Google list), transparent PNG, upscale, layer split, PDF & video inputs."
+version = "2.1.0"
 license = { file = "LICENSE" }
 dependencies = ["Pillow>=10.0.0"]
 

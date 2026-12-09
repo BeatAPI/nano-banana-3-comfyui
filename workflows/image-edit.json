@@ -80,7 +80,7 @@
       },
       "widgets_values": [
         "Relight the subject under golden-hour sunset shadows on an outdoor architectural terrace while keeping exact identity.",
-        "nano-banana-3",
+        "nano-banana-3-beta",
         "2K",
         "1:1",
         "png"
@@ -134,7 +134,7 @@
   "config": {},
   "extra": {
     "beatapi_workflow": "image-edit",
-    "model": "nano-banana-3"
+    "model": "nano-banana-3-beta"
   },
   "version": 0.4
 }

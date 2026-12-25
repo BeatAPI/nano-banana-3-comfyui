@@ -15,7 +15,7 @@
 Run **live BeatAPI `nano-banana-3-beta`** inside ComfyUI with **zero local GPU VRAM** and **zero third-party HTTP dependencies** (Python stdlib `urllib.request`). Supports **1K–8K generation ($0.025–$0.05/img, up to 85% off Google)**, **`background: "transparent"` RGBA PNGs**, **`upscale: true`**, **`layers: true`**, **PDF `documents`**, and **MP4/YouTube `videos`** inputs.
 
 - **Live Nano Banana 3 API Page & Playground:** [beatapi.io/nano-banana-3-api](https://beatapi.io/nano-banana-3-api)
-- **110+ Source-Linked Prompt Gallery (EN/ZH/JA):** [beatapi.io/nano-banana-3-prompts](https://beatapi.io/nano-banana-3-prompts?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-comfyui) · [BeatAPI/awesome-nano-banana-3-prompts](https://github.com/BeatAPI/awesome-nano-banana-3-prompts)
+- **110+ Source-Linked Prompt Gallery (EN/ZH/JA):** [beatapi.io/nano-banana-3-prompts](https://beatapi.io/nano-banana-3-prompts?utm_source=github&utm_medium=referral&utm_campaign=nano-banana-3-comfyui) · [BeatAPI/awesome-nano-banana-3-prompts](https://github.com/BeatAPI/awesome-nano-banana-3-prompts)
 - **Launch Guide & SDK Breakdown:** [What Is Nano Banana 3.0? Release Timeline, SDK 3.8.0 & Real Use Cases](https://beatapi.io/blog/what-is-nano-banana-3)
 - **All BeatAPI Models:** [beatapi.io/models](https://beatapi.io/models)
 - **Get a BeatAPI API Key:** [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys)

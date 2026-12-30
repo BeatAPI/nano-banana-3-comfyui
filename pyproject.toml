@@ -1,11 +1,15 @@
 [project]
 name = "nano-banana-3-comfyui"
-description = "Live BeatAPI integration for Nano Banana 3 Beta (`nano-banana-3-beta`): 1K–8K from $0.025/img (up to 85% off Google list), transparent PNG, upscale, layer split, PDF & video inputs."
+description = "Nano Banana 3 ComfyUI nodes for image generation, transparent PNGs, layers and 8K upscaling."
 version = "2.1.0"
 license = { file = "LICENSE" }
 dependencies = ["Pillow>=10.0.0"]
+keywords = ["nano-banana-3", "nano-banana-3-api", "google-gemini", "image-generation", "image-editing", "transparent-png", "comfyui"]
 
 [project.urls]
+Documentation = "https://beatapi.io/docs/api-reference/image-api/nano-banana-3"
+Pricing = "https://beatapi.io/pricing"
+"Prompt Gallery" = "https://beatapi.io/nano-banana-3-prompts"
 Repository = "https://github.com/BeatAPI/nano-banana-3-comfyui"
 Homepage = "https://beatapi.io/nano-banana-3-api"
 
